@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: public
+    database: PC_DBT_DB
+    schema: PUBLIC         
+    tables:
+      - name: sales
+        description: "Row table with orders"
+        columns:
+          - name: id
+            tests:
+              - not_null
+              - unique
+          - name: _etl_loaded_at
+            tests:
+              - not_null
